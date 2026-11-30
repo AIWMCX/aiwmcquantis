@@ -10,8 +10,8 @@ import { trackCtaClick, trackEvent } from '@/lib/analytics';
  * (public/video/quantis-decision-film.mp4, 1080×1350, 4:5); every number in it
  * is engine output on the fixed FOUNDER_DEMO_FIXTURE (see FounderDecisionDemo).
  *
- * Behaviour: muted autoplay only while in view and only without
- * prefers-reduced-motion; chapters are synced to playback and seekable;
+ * Behaviour: muted autoplay only while in view, on screens 768px and wider,
+ * without data-saver and without prefers-reduced-motion (preload none, poster first); chapters are synced to playback and seekable;
  * native picture-in-picture when the browser supports it.
  */
 
@@ -61,6 +61,11 @@ export function ProductFilm() {
     const el = sectionRef.current;
     const v = videoRef.current;
     if (!el || !v || reducedMotion) return;
+    // Phones and data-saver: no autoplay. The 4.7 MB film was the bulk of the
+    // mobile home page weight (Lighthouse 2026-11-28: perf 46, LCP 6.2 s).
+    // The poster stays; the play button still works.
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (!window.matchMedia('(min-width: 768px)').matches || conn?.saveData) return;
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -261,7 +266,7 @@ export function ProductFilm() {
                     muted
                     loop
                     playsInline
-                    preload="metadata"
+                    preload="none"
                     aria-label="AIWMC Quantis product film, 25 seconds. Chapters are listed beside the player."
                     aria-describedby="product-film-chapters"
                     onPlay={() => setPlaying(true)}

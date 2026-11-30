@@ -20,7 +20,11 @@ describe('public/llms.txt', () => {
   });
 
   it('lists every one-time offer at its real price', () => {
-    for (const o of ENGAGEMENT_OFFERS) expect(txt).toContain(`${o.name}](/decision-review) ($${o.price}, one-time)`);
+    // The pilot has its own page (/consultant-pilot, App.tsx); the founder review lives on /decision-review.
+    for (const o of ENGAGEMENT_OFFERS) {
+      const path = o.code === 'consultant_founding_pilot' ? '/consultant-pilot' : '/decision-review';
+      expect(txt).toContain(`${o.name}](${path}) ($${o.price}, one-time)`);
+    }
   });
 
   it('makes no prediction or old-positioning claims', () => {

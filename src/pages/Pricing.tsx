@@ -128,6 +128,11 @@ export default function Pricing() {
           <p className="text-muted-foreground mb-6">
             No credit card required. Every free Decision Run includes the full analysis, failure pre-mortem, and scenarios.
           </p>
+          <p className="text-sm text-muted-foreground mb-6">
+            Deciding on a hire?{' '}
+            <Link to="/can-i-afford-to-hire" className="text-primary underline-offset-4 hover:underline">Try the free hiring calculator first</Link>
+            {' '}(no account).
+          </p>
           <Link to="/app">
             <Button size="lg" className="gap-2 py-6 px-8">
               Start a free Decision Run <ArrowRight className="w-5 h-5" />

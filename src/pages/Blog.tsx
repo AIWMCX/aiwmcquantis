@@ -160,6 +160,7 @@ export default function Blog() {
 
       <section aria-labelledby="blog-hero-heading" className="aiwmc-section-wash py-12 md:py-16">
         <SectionHeader
+          titleAs="h1"
           eyebrow="Validation Insights for Founders"
           title="Practical guides for pre-launch and pre-scale decisions."
           subtitle="Financial structuring, unit economics, and using AI to de-risk your next venture."

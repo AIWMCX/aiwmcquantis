@@ -394,6 +394,10 @@ export default function HiringDecisionDemo() {
             <ArrowRight className="h-4 w-4" />
           </Button>
         </Link>
+        <p className="mt-6 text-sm text-muted-foreground">
+          Just the quick version?{' '}
+          <Link to="/can-i-afford-to-hire" className="text-primary underline-offset-4 hover:underline">Can I afford to hire an employee? Free calculator, no account</Link>
+        </p>
       </section>
     </PublicPageShell>
   );
