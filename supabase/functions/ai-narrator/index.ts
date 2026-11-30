@@ -27,8 +27,9 @@ import {
 
 
 import { maybeHealthResponse } from '../_shared/health.ts';
+import { rejectUnlessInternal } from '../_shared/internal-caller.ts';
 const FUNCTION_NAME = 'ai-narrator';
-const FUNCTION_VERSION = '1.0.0';
+const FUNCTION_VERSION = '1.1.0';
 
 // ========== SHARED MASTER PROMPT DIRECTIVES ==========
 // Kept in sync with narrator-prompt.ts MASTER_PROMPT_DIRECTIVES
@@ -334,6 +335,12 @@ serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
+
+  // Internal-only (2026-11-30): verify_jwt is false, so without this anyone on
+  // the internet could call this function directly. Real callers are backend
+  // code that sends the service-role key or the cron secret.
+  const __denied = rejectUnlessInternal(req, corsHeaders);
+  if (__denied) return __denied;
 
   const startTime = Date.now();
 
