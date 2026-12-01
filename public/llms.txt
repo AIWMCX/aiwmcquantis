@@ -10,11 +10,14 @@ Financial figures are calculated by a deterministic engine before any AI writes 
 - Plus ($17/month or $168/year): unlimited analyses, PDF export, scenarios and decision tools.
 - Pro ($49/month or $492/year): everything in Plus, with investor-ready outputs.
 - [Founder Decision Review](/decision-review) ($349, one-time): one active founder decision; 30-minute intake, fact/assumption/unknown register, base/downside/upside scenarios, cash/break-even/payback reconciliation, Decision Memo, live review and one revision.
-- [Consultant Founding Pilot](/decision-review) ($499, one-time): two client cases within 30 days, for consultants, fractional CFOs and advisors.
+- [Consultant Founding Pilot](/consultant-pilot) ($499, one-time): two client cases within 30 days, for consultants, fractional CFOs and advisors.
 
 ## Try it without signing up
 
 - [Hiring decision demo](/demo/hiring-decision): can the business carry another employee? Cash low point and payback month for a hire.
+- [Can I afford to hire an employee?](/can-i-afford-to-hire): free calculator, no account. The month your bank balance hits bottom after a new hire, when the hire pays for itself, and what changes the answer.
+- [Price change decision](/demo/price-change): test a price change on your own numbers: how many clients you can afford to lose, when it pays off, and cash with and without it.
+- [Second location decision](/demo/second-location): opening cost, ramp-up and overlap, when it pays back, and the lowest your cash gets.
 - [Founder decision review demo](/demo/founder-decision-review): what has to be true for a decision to work.
 - [Sample decision memo](/demo/sample-decision-memo): what a finished Decision Memo looks like.
 - [Consultant pilot demo](/demo/consultant-founding-pilot): capacity and economics for a consultant's client case.

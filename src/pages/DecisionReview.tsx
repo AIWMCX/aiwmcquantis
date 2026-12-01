@@ -108,6 +108,7 @@ export default function DecisionReview({ variant = 'all' }: { variant?: 'all' | 
           {pilotOnly ? `${PILOT_OFFER.audience} · fixed scope · paid upfront` : 'Founder-assisted · fixed scope · paid upfront'}
         </p>
         <SectionHeader
+          titleAs="h1"
           title={pilotOnly
             ? 'Run two real client decisions through Quantis, with a founder reviewing each.'
             : 'Bring one real decision. Leave with the assumptions that control it.'}
