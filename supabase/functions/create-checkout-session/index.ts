@@ -9,7 +9,7 @@ import { getRequestId } from '../_shared/request-id.ts';
 import { maybeHealthResponse } from '../_shared/health.ts';
 import { stripeCustomerIdOrNull } from '../_shared/stripe-customer.ts';
 const FUNCTION_NAME = 'create-checkout-session';
-const FUNCTION_VERSION = '1.0.1';
+const FUNCTION_VERSION = '1.0.2';
 
 // Security headers for all responses
 const securityHeaders = {
@@ -28,7 +28,11 @@ function getCorsHeaders(origin: string | null): Record<string, string> {
   ];
   
   // Also allow Lovable preview domains
-  const isLovablePreview = origin?.includes(".lovable.app") || origin?.includes(".lovable.dev") || origin?.includes(".lovableproject.com");
+  // Red team 2026-12-01: match the preview host by suffix, not substring
+  // ("https://x.lovable.app.attacker.com" must not pass).
+  let host = "";
+  try { host = origin ? new URL(origin).hostname : ""; } catch { host = ""; }
+  const isLovablePreview = [".lovable.app", ".lovable.dev", ".lovableproject.com"].some((s) => host.endsWith(s));
   const isAllowed = origin && (allowedOrigins.includes(origin) || isLovablePreview);
   
   return {
@@ -239,7 +243,9 @@ serve(async (req) => {
     }
 
     // Create checkout session
-    const returnOrigin = origin || "https://aiwmcquantis.com";
+    // Red team 2026-12-01 F2: never build Stripe success/cancel URLs from an
+    // unvalidated Origin header; reuse the CORS allowlist decision.
+    const returnOrigin = corsHeaders["Access-Control-Allow-Origin"] || "https://www.aiwmcquantis.com";
     const session = await stripe.checkout.sessions.create({
       customer: customerId,
       client_reference_id: userId, // PRIMARY: Used for user identification
