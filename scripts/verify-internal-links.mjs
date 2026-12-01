@@ -45,6 +45,7 @@ const ALLOWED_SPA_PATHS = new Set([
   "/admin", "/pro-settings", "/plus-settings",
   "/r", // analysis result viewer /r/<id>
   "/share", // shared analysis viewer
+  "/app", // 2026-11-30 narrow-core: noindex app shell (signed in: dashboard; signed out: redirect to /can-i-afford-to-hire)
 ]);
 function isAllowedSpa(p) {
   if (ALLOWED_SPA_PATHS.has(p)) return true;
