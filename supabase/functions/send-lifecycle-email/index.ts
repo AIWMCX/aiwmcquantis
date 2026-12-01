@@ -22,8 +22,9 @@ import {
   postalAddressHtml,
 } from '../_shared/email-compliance.ts';
 import { isSuppressed, loadPostalAddress } from '../_shared/email-unsubscribe.ts';
+import { rejectUnlessInternal } from '../_shared/internal-caller.ts';
 const FUNCTION_NAME = 'send-lifecycle-email';
-const FUNCTION_VERSION = '1.0.0';
+const FUNCTION_VERSION = '1.1.0';
 
 interface LifecycleEmailRequest {
   user_id?: string;
@@ -473,6 +474,12 @@ serve(async (req: Request): Promise<Response> => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
   }
+
+  // Internal-only (2026-11-30): verify_jwt is false, so without this anyone on
+  // the internet could call this function directly. Real callers are backend
+  // code that sends the service-role key or the cron secret.
+  const __denied = rejectUnlessInternal(req, corsHeaders);
+  if (__denied) return __denied;
 
   try {
     const supabase = createClient(
