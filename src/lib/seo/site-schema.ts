@@ -118,7 +118,6 @@ export function softwareSchema() {
       `Benchmark defaults from a ${BENCHMARK_COUNT_DISPLAY}-cell modeled coverage grid`,
       `Location-adjusted cost estimates (${GEO_COVERAGE_DISPLAY})`,
       'Risk flags',
-      'Document Studio',
       'PDF export',
     ],
   };

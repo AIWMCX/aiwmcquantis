@@ -23,10 +23,10 @@ import { TrustStrip } from '@/components/landing/TrustStrip';
 const FounderStory = lazy(() => import('@/components/landing/FounderStory').then(m => ({ default: m.FounderStory })));
 const PricingSection = lazy(() => import('@/components/landing/PricingSection').then(m => ({ default: m.PricingSection })));
 const FAQSection = lazy(() => import('@/components/landing/FAQSection').then(m => ({ default: m.FAQSection })));
-// Not needed for the first screen, so kept out of the entry bundle (mobile LCP/TBT, 2026-11-08).
-// ReportFirstHero still mounts right after the first render and runs an idea the hero sent
-// before it loaded (takePendingHeroIdea in src/lib/hero-idea.ts).
-const ReportFirstHero = lazy(() => import('@/components/landing/ReportFirstHero').then(m => ({ default: m.ReportFirstHero })));
+// ReportFirstHero (the general "type your business idea, get a verdict" form) was
+// removed on 2026-11-30 when the product was narrowed to the core
+// (docs/ARCHIVE-2026-11-30-NARROW-CORE.md). The hero now routes each decision
+// to the hire, price-change or second-location model.
 const PopupManager = lazy(() => import('@/components/marketing/PopupManager').then(m => ({ default: m.PopupManager })));
 const IntroFilm = lazy(() => import('@/components/landing/IntroFilm').then(m => ({ default: m.IntroFilm })));
 
@@ -71,8 +71,10 @@ export default function Landing() {
       <RmgHeader />
 
       <main id="main-content" role="main">
-        {/* 1. Hero — single <h1>, live product-film showreel, 3D object, split CTAs */}
-        <SdwHero onWatchFilm={() => setIntroOpen(true)} />
+        {/* 1. Hero — single <h1>, the decision box, live product-film showreel, 3D object */}
+        <div ref={heroRef} id="single-input-hero" data-hero-form>
+          <SdwHero onWatchFilm={() => setIntroOpen(true)} />
+        </div>
 
         {/* 2. Pain points — floating warning pills */}
         <PainPoints />
@@ -83,12 +85,6 @@ export default function Landing() {
         {/* 3b. Hiring decision — interactive example + walkthrough */}
         <HiringDemoBand />
 
-        {/* 4. Sample report + the real input form */}
-        <div ref={heroRef} id="single-input-hero" data-hero-form>
-          <Suspense fallback={<SectionSkeleton height={900} />}>
-            <ReportFirstHero />
-          </Suspense>
-        </div>
 
         {/* #101 (2026-10-29): "What Quantis does", How it works, the comparison
             table and "Open the hood" each have their own page, so the homepage

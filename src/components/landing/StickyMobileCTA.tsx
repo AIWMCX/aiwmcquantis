@@ -177,7 +177,7 @@ export const StickyMobileCTA = React.memo(function StickyMobileCTA({
 
       {ctaState === 'full' && (
         <div className="p-3">
-          <Link to="/app" className="block" onClick={handleCTAClick}>
+          <Link to="/can-i-afford-to-hire" className="block" onClick={handleCTAClick}>
             <Button
               size="lg"
               className={cn(

@@ -75,7 +75,7 @@ export function ProTrialBanner() {
           <p className="text-sm font-medium truncate">
             {label}
             <span className="ml-2 font-normal opacity-80">
-              Add a payment method to keep API access, white-label PDFs and team seats.
+              Add a payment method to keep 5-year projections and white-label PDFs.
             </span>
           </p>
         </div>

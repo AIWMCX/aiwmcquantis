@@ -1,6 +1,17 @@
 import React, { useState, useEffect, useCallback, useRef, useMemo, Suspense, lazy } from 'react';
 import { useSearchParams, useNavigate, useLocation as useRouterLocation } from 'react-router-dom';
-import type { NewDecisionRouterState } from '@/pages/NewDecision';
+// The /app/new-decision page was removed on 2026-11-30 (docs/ARCHIVE-2026-11-30-NARROW-CORE.md).
+// Its router-state shape is kept here so a hand-off already in browser history
+// still pre-fills the form instead of being ignored.
+interface NewDecisionRouterState {
+  decisionType: string;
+  decisionStatement: string;
+  capitalAtRisk?: number;
+  decisionDeadline?: string;
+  clientId?: string;
+  prefillIndustry?: string;
+  prefillLocation?: string;
+}
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { EmptyState } from '@/components/layout/EmptyState';
@@ -8,8 +19,6 @@ import { CompactAnalysisForm } from '@/components/analysis/CompactAnalysisForm';
 import { FreeTierResultCard } from '@/components/analysis/FreeTierResultCard';
 import { DecisionSummary } from '@/components/analysis/DecisionSummary';
 import { ReturningDecisionBanner } from '@/components/analysis/ReturningDecisionBanner';
-import { detectQuoteGenTrade } from '@/lib/quotegen-eligibility';
-import { Receipt } from 'lucide-react';
 // Lazy: pulls @react-pdf/renderer (~1.5 MB). Keep off the dashboard entry bundle.
 const AccuracyTransparentResults = lazy(() =>
   import('@/components/analysis/AccuracyTransparentResults').then((m) => ({
@@ -554,7 +563,7 @@ export default function Index() {
             <Button
               size="sm"
               className="gap-1.5"
-              onClick={() => navigate('/app/new-decision')}
+              onClick={() => formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
             >
               <Plus className="w-3.5 h-3.5" /> New Decision
             </Button>
@@ -667,14 +676,6 @@ export default function Index() {
                       />
                     </div>
                     <div className="flex items-center gap-2">
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        onClick={() => navigate('/docs')}
-                        className="gap-1 h-7 text-xs"
-                      >
-                        <FileText className="w-3 h-3" /> Docs
-                      </Button>
                       {isFree && remainingAnalyses <= 0 ? (
                         <Button
                           size="sm"
@@ -1195,22 +1196,6 @@ export default function Index() {
                             }}
                           />
                         )}
-                        {(() => {
-                          const quoteTrade = detectQuoteGenTrade(
-                            idea,
-                            result.metadata?.industry_detected
-                          );
-                          if (!quoteTrade) return null;
-                          return (
-                            <a
-                              href={quoteTrade === 'handyman' ? '/quote/new' : `/quote/new?trade=${quoteTrade}`}
-                              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-lg border border-border hover:bg-accent/50 transition-colors"
-                            >
-                              <Receipt className="w-4 h-4 text-primary" />
-                              Get a job quote for this business →
-                            </a>
-                          );
-                        })()}
                         <PostAnalysisAuthPrompt
                           analysisId={currentAnalysisId ?? analysisId}
                           ideaTitle={idea}

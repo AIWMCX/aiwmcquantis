@@ -22,7 +22,6 @@ import { ActivationWidget } from '@/components/engagement/ActivationWidget';
 import {
   Home,
   Clock,
-  FileText,
   Settings,
   CreditCard,
   HelpCircle,
@@ -32,8 +31,6 @@ import {
   ChevronRight,
   ShieldAlert,
   GitCompare,
-  Gauge,
-  Receipt,
   FolderOpen,
   TrendingUp,
   Shield,
@@ -70,7 +67,7 @@ const NAV_SECTIONS: NavSection[] = [
   {
     label: '',
     items: [
-      { title: 'New Decision', url: '/app/new-decision', icon: Plus, cta: true },
+      { title: 'New Decision', url: '/app', icon: Plus, cta: true },
     ],
   },
   {
@@ -85,12 +82,6 @@ const NAV_SECTIONS: NavSection[] = [
       { title: 'Decisions', url: '/app?tab=history', icon: Clock },
     ],
   },
-  {
-    label: 'OUTPUTS',
-    items: [
-      { title: 'Reports', url: '/docs', icon: FileText },
-    ],
-  },
   // Compress, don't remove: every standalone tool stays one click away for
   // people who want it directly, without competing with New Decision on the
   // first screen. Before this, My Documents and My Stats had no in-app link
@@ -101,8 +92,6 @@ const NAV_SECTIONS: NavSection[] = [
     items: [
       { title: 'Failure Pre-Mortem', url: '/app/pre-mortem', icon: ShieldAlert },
       { title: 'Scenario Workspace', url: '/app/scenarios', icon: GitCompare },
-      { title: 'Capacity Check', url: '/app/invoices', icon: Gauge },
-      { title: 'Service Quotes', url: '/quote', icon: Receipt, flag: 'service_job' },
       { title: 'My Documents', url: '/app/documents', icon: FolderOpen },
       { title: 'My Stats', url: '/app/stats', icon: TrendingUp },
     ],

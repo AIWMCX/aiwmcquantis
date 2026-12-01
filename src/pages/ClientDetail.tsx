@@ -74,7 +74,7 @@ export default function ClientDetail() {
                 size="sm"
                 className="gap-1.5 shrink-0"
                 onClick={() =>
-                  navigate('/app/new-decision', {
+                  navigate('/app', {
                     state: { prefillClientId: client.id },
                   })
                 }

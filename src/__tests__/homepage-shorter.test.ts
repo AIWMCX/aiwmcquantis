@@ -20,8 +20,14 @@ describe('homepage keeps the path to a decision short', () => {
   });
 
   it('keeps the decision path and the buyer bridges', () => {
-    for (const c of ['<SdwHero', '<HiringDemoBand />', '<ReportFirstHero />', '<WhoItsFor />', '<PricingSection />', '<FAQSection />', '<FinalCTA />']) {
+    for (const c of ['<SdwHero', '<HiringDemoBand />', '<WhoItsFor />', '<PricingSection />', '<FAQSection />', '<FinalCTA />']) {
       expect(src, c).toContain(c);
     }
+  });
+
+  // 2026-11-30 narrow core: the general "type your business idea" form is gone.
+  it('no longer renders the general idea form', () => {
+    expect(src).not.toContain('<ReportFirstHero');
+    expect(src).not.toMatch(/import\(['"]@\/components\/landing\/ReportFirstHero['"]\)/);
   });
 });

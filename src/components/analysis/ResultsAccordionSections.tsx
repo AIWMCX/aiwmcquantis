@@ -109,29 +109,7 @@ export function ResultsAccordionSections({
           </AccordionItem>
         )}
 
-        {analysisId && (
-          <AccordionItem value="documents" className={sectionStyle}>
-            <AccordionTrigger className={triggerStyle}>
-              <span className={labelStyle}>
-                <FileText className={iconStyle} />
-                Documents
-              </span>
-            </AccordionTrigger>
-            <AccordionContent className="px-5 pb-5">
-              <div className="flex items-center justify-between p-4 rounded-lg bg-[var(--q-bg-elevated)] border border-[var(--q-border-default)]">
-                <div>
-                  <p className="text-sm font-medium text-[var(--q-text-primary)]">Create business documents</p>
-                  <p className="text-xs text-[var(--q-text-tertiary)]">Auto-filled with your analysis data</p>
-                </div>
-                <Link to={`/docs?analysis=${analysisId}`}>
-                  <Button size="sm" className="gap-1.5 text-xs q-btn-ai text-[var(--q-text-inverse)]">
-                    Open Decision Report
-                  </Button>
-                </Link>
-              </div>
-            </AccordionContent>
-          </AccordionItem>
-        )}
+        {/* Documents (Docs Studio) entry removed 2026-11-30: Docs Studio is admin-only now. */}
       </Accordion>
     </div>
   );

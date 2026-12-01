@@ -406,9 +406,9 @@ export const UPGRADE_TRIGGERS: Record<string, UpgradeMessage> = {
   },
   locked_document_studio: {
     trigger: 'locked_document_studio',
-    headline: '10 documents, auto-written',
-    body: 'Business case, financial projection, risk register, action tracker — all auto-populated from your analysis.',
-    cta: 'Unlock Document Studio',
+    headline: 'Unlock the full action plan',
+    body: 'The prioritized fix list, mitigation steps and the clean PDF of this analysis.',
+    cta: 'Unlock with Plus',
     required_tier: 'PLUS',
   },
   free_returning_7d: {
@@ -428,16 +428,18 @@ export const UPGRADE_TRIGGERS: Record<string, UpgradeMessage> = {
   },
   plus_share_team: {
     trigger: 'plus_share_team',
-    headline: 'Bring your co-founders',
-    body: 'Pro includes 3 team seats so your whole founding team can access and collaborate on every analysis.',
-    cta: 'Get Team Access — Pro',
+    // Teams removed 2026-11-30 (docs/ARCHIVE-2026-11-30-NARROW-CORE.md); key kept so callers type-check.
+    headline: 'Ready for investors?',
+    body: 'Pro adds the 5-year model, pitch deck data and a week-by-week strategic roadmap.',
+    cta: 'Upgrade to Pro',
     required_tier: 'PRO',
   },
   plus_embed_api: {
     trigger: 'plus_embed_api',
-    headline: 'Put Quantis in your product',
-    body: 'Pro API access lets you embed Quantis analyses in your own tools, dashboards, or client reports.',
-    cta: 'Get API Access — Pro',
+    // Public API removed 2026-11-30 (docs/ARCHIVE-2026-11-30-NARROW-CORE.md); key kept so callers type-check.
+    headline: 'Ready for investors?',
+    body: 'Pro adds the 5-year model, pitch deck data and a week-by-week strategic roadmap.',
+    cta: 'Upgrade to Pro',
     required_tier: 'PRO',
   },
   plus_white_label: {

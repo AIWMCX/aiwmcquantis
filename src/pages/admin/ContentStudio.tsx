@@ -79,6 +79,17 @@ const ANGLE_PRESETS = [
   'A short story → punchline → CTA',
 ];
 
+/**
+ * Content Studio is FROZEN since 2026-11-30 (founder decision, product narrowed
+ * to the core; docs/ARCHIVE-2026-11-30-NARROW-CORE.md). It stays visible to
+ * admins with its history, but nothing generates from it: the Generate button
+ * is disabled and generate() returns before calling content-studio-generate.
+ * No cron or scheduled job calls content-studio-generate (checked in
+ * supabase/migrations). To unfreeze, set CONTENT_STUDIO_FROZEN to false.
+ */
+export const CONTENT_STUDIO_FROZEN = true;
+export const CONTENT_STUDIO_FROZEN_SINCE = '2026-11-30';
+
 export default function ContentStudio() {
   const { isAdmin, isLoading } = useAdmin();
   const canAccess = isAdmin;
@@ -127,6 +138,10 @@ export default function ContentStudio() {
     setPlatforms((cur) => cur.includes(p) ? cur.filter((x) => x !== p) : [...cur, p]);
 
   async function generate() {
+    if (CONTENT_STUDIO_FROZEN) {
+      toast.error(`Content Studio is frozen since ${CONTENT_STUDIO_FROZEN_SINCE}. Nothing is generated.`);
+      return;
+    }
     if (!topic.trim()) { toast.error('Topic is required'); return; }
     if (!platforms.length) { toast.error('Pick at least one platform'); return; }
     setGenerating(true);
@@ -193,10 +208,20 @@ export default function ContentStudio() {
   return (
     <>
       <div className="p-4 md:p-6 max-w-[1400px] mx-auto space-y-6">
+        {CONTENT_STUDIO_FROZEN && (
+          <div
+            role="status"
+            data-testid="content-studio-frozen-banner"
+            className="rounded-md border border-amber-500/50 bg-amber-500/10 px-4 py-3 text-sm"
+          >
+            <strong>Frozen {CONTENT_STUDIO_FROZEN_SINCE}.</strong> Content Studio is kept for reference only.
+            Generation is switched off and no scheduled job runs from it. Past generations below stay readable.
+          </div>
+        )}
         <header>
           <h1 className="text-2xl md:text-3xl font-bold font-sora flex items-center gap-2">
             <Sparkles className="w-6 h-6 text-primary" />
-            Content Studio
+            Content Studio (frozen)
           </h1>
           <p className="text-sm text-[var(--q-text-secondary)] mt-1">
             Admin-only. Generate viral, human-natural, platform-optimized social posts on demand.
@@ -325,8 +350,8 @@ export default function ContentStudio() {
               </Select>
             </div>
 
-            <Button onClick={generate} disabled={generating} className="w-full h-12 text-base font-semibold bg-primary text-primary-foreground hover:bg-primary/90">
-              {generating ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" />Generating…</> : <><Sparkles className="w-4 h-4 mr-2" />Generate</>}
+            <Button onClick={generate} disabled={generating || CONTENT_STUDIO_FROZEN} className="w-full h-12 text-base font-semibold bg-primary text-primary-foreground hover:bg-primary/90">
+              {generating ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" />Generating…</> : <><Sparkles className="w-4 h-4 mr-2" />{CONTENT_STUDIO_FROZEN ? 'Generate (frozen)' : 'Generate'}</>}
             </Button>
           </Card>
 

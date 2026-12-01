@@ -28,9 +28,12 @@ const ROUTE_META: Record<string, RouteMeta> = {
     title: 'AIWMC Quantis — Test a Business Decision Before You Fund It',
     description: 'Test a business decision before committing capital: explicit assumptions, deterministic cash, break-even and payback math, downside scenarios. Free to start.',
   },
+  // /app is the signed-in dashboard only since 2026-11-30 (signed-out visitors
+  // are redirected to /can-i-afford-to-hire), so it is not indexed.
   '/app': {
-    title: 'Run a Business Decision Pre-Mortem — AIWMC Quantis',
-    description: `Run a free Decision Run: test assumptions, compare downside scenarios, and see what could reverse the decision before you commit capital.`,
+    title: 'Your Decisions | AIWMC Quantis',
+    description: 'Your saved Quantis decisions. Sign in to continue.',
+    noIndex: true,
   },
   '/how-it-works': {
     title: 'How Quantis Works — 3 Steps to Financial Clarity',

@@ -37,10 +37,11 @@ describe('ContinueDecisionActions', () => {
     });
   });
 
-  it('navigates to /app/new-decision (the real PR A route) for "Start a related decision"', () => {
+  // /app/new-decision was removed on 2026-11-30 (narrow core); the action now opens /app.
+  it('navigates to /app for "Start a related decision"', () => {
     renderIt();
     fireEvent.click(screen.getByText('Start a related decision'));
-    expect(mockNavigate).toHaveBeenCalledWith('/app/new-decision');
+    expect(mockNavigate).toHaveBeenCalledWith('/app');
   });
 
   it('disables scenario actions when there is no analysisId to attach them to', () => {

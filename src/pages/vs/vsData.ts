@@ -106,7 +106,7 @@ export const VS_PAGES: VsPage[] = [
       },
       {
         q: 'How much is Quantis Pro vs LivePlan?',
-        a: `Pro is $${TIERS.pro.priceMonthly}/mo. LivePlan publishes $20/mo on annual billing. The Pro tier adds white-label exports, API access, TAM/SAM/SOM market sizing, the 60-month model, and pitch-deck data — features LivePlan does not advertise on its pricing page.`,
+        a: `Pro is $${TIERS.pro.priceMonthly}/mo. LivePlan publishes $20/mo on annual billing. The Pro tier adds white-label exports, TAM/SAM/SOM market sizing, the 60-month model, and pitch-deck data, features LivePlan does not advertise on its pricing page.`,
       },
     ],
   },

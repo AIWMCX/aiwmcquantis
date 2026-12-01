@@ -2,7 +2,7 @@ import React from 'react';
 import { PublicPageShell } from '@/components/layout/PublicPageShell';
 import { GlassCard, SectionHeader } from '@/components/ui/glass-card';
 import { PageSEO } from '@/components/seo/PageSEO';
-import { ShieldCheck, Database, Bot, Info, AlertTriangle, Wrench, Shield, Search, Lock, Layers } from 'lucide-react';
+import { ShieldCheck, Database, Bot, Info, AlertTriangle, Wrench, Shield, Search, Lock } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { LastAuditedBadge } from '@/components/analysis/LastAuditedBadge';
 import { GOLDEN_VECTORS } from '@/lib/golden-test-vectors';
@@ -415,14 +415,6 @@ export default function Methodology() {
             </p>
           </div>
 
-          <div className="p-5 rounded-lg space-y-3" style={PANEL}>
-            <h4 className="font-semibold text-sm flex items-center gap-2" style={{ color: 'hsl(var(--foreground))' }}>
-              <Layers className="w-4 h-4 text-amber-500" /> In development: a unified orchestration layer
-            </h4>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              The guardrails, engine, and narration firewall above run as coordinated but separately-implemented steps today. We're building the <strong>Quantis Orchestration Core (QOC)</strong> — a single coordination layer that formalizes this same sequence with a unified, queryable audit trace per request and request-level deduplication. QOC is built and deployed to a non-production environment for testing; it is not yet the path a live analysis runs through. We're listing it here, rather than describing it as already load-bearing, because that's the accurate state of the work — and we'll update this section the day that changes.
-            </p>
-          </div>
 
           <p className="text-xs text-muted-foreground/80 leading-relaxed italic">
             What we're intentionally not publishing here: exact abuse-detection patterns, specific model vendors and per-call costs, and internal scoring thresholds. Those stay unpublished because describing them precisely would hand a roadmap to anyone trying to defeat the safeguards — not because the architecture itself is a secret. Everything else above is exactly how a request is handled in production today.

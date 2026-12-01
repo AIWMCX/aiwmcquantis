@@ -1,9 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Loader2, Play } from 'lucide-react';
+import { ArrowRight, Play } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { HERO_RUN_EVENT, type HeroRunState, submitHeroIdea } from '@/lib/hero-idea';
-import { NARRATION, narrationStep } from '@/lib/run-narration';
-import { isHiringDecision, isPriceDecision } from '@/lib/location-input';
+import { HERO_UNSUPPORTED_HINT, heroDecisionRoute } from '@/lib/hero-routing';
 import { trackCtaClick } from '@/lib/analytics';
 import { BENCHMARK_COUNT_DISPLAY, BENCHMARK_SOURCES_DISPLAY } from '@/config/canonical-facts';
 import { ENGAGEMENT_OFFER } from '@/config/engagement-offers';
@@ -63,16 +61,17 @@ function ShowreelCard({ onOpen }: { onOpen: () => void }) {
   );
 }
 
-// One tap runs a concrete plan (the text stays in the input), so a visitor who
-// doesn't know what to type still gets to a first run in one tap.
-// Each names a business and a "City, ST": the engine models a business, and
-// the city drives local calibration (a bare "hire a technician" was read as a
-// new SaaS company, 2026-10-25).
+// One tap opens the matching decision model (the text stays in the input).
+// Since 2026-11-30 the hero no longer runs a general "test any business idea"
+// analysis (docs/ARCHIVE-2026-11-30-NARROW-CORE.md): it routes to the three
+// decision models only, so there is one example for each.
 export const EXAMPLE_DECISIONS = [
-  'Mobile dog-grooming van in Columbus, OH, $85 per groom',
-  'Second coffee shop in Denver, CO, $80K build-out',
-  'HVAC repair company in Phoenix, AZ, 3 technicians',
+  'Hire a second technician at $5,500/month',
+  'Raise prices 10% on my 40 clients',
+  'Second location in Denver, CO, $80K build-out',
 ];
+
+// Routing (hire / price change / second location, else a hint): src/lib/hero-routing.ts
 
 export function SdwHero({ onWatchFilm }: { onWatchFilm: () => void }) {
   const openFilm = (source: string) => {
@@ -83,64 +82,32 @@ export function SdwHero({ onWatchFilm }: { onWatchFilm: () => void }) {
   const navigate = useNavigate();
   const [idea, setIdea] = useState('');
   const ideaInput = useRef<HTMLInputElement>(null);
-  // Every press gets a visible answer: a hint when the text is too short, or
-  // the run's progress right here. The button used to be disabled under 10
-  // characters, so a press with text the app had not registered did nothing.
+  // Every press gets a visible answer: a hint when the text is too short or is
+  // not one of the three decisions, otherwise the matching decision model.
   const [hint, setHint] = useState<string | null>(null);
-  const [runStartedAt, setRunStartedAt] = useState<number | null>(null);
-  const [elapsed, setElapsed] = useState(0);
-  const running = runStartedAt !== null;
-
-  useEffect(() => {
-    const onRun = (ev: Event) => {
-      const state = (ev as CustomEvent<HeroRunState>).detail;
-      if (state.phase === 'running') {
-        setRunStartedAt((t) => t ?? Date.now());
-      } else if (state.phase === 'failed') {
-        setRunStartedAt(null);
-        setHint(state.message || 'The run did not finish. Please try again.');
-      }
-    };
-    window.addEventListener(HERO_RUN_EVENT, onRun);
-    return () => window.removeEventListener(HERO_RUN_EVENT, onRun);
-  }, []);
-
-  useEffect(() => {
-    if (runStartedAt === null) { setElapsed(0); return; }
-    const i = setInterval(() => setElapsed(Math.floor((Date.now() - runStartedAt) / 1000)), 500);
-    return () => clearInterval(i);
-  }, [runStartedAt]);
 
   const startRun = (raw: string) => {
     const text = raw.trim();
     if (text.length < 10) {
       trackCtaClick('hero_idea_too_short', 'hero');
-      setHint(text ? 'Add a few more words: the business, the city and a price or cost.' : 'Type your decision first, or tap an example below.');
+      setHint(text ? 'Add a few more words: what you are deciding and a number or two.' : 'Type your decision first, or tap an example below.');
+      ideaInput.current?.focus();
+      return;
+    }
+    const to = heroDecisionRoute(text);
+    if (!to) {
+      trackCtaClick('hero_unsupported_decision', 'hero');
+      setHint(HERO_UNSUPPORTED_HINT);
       ideaInput.current?.focus();
       return;
     }
     setHint(null);
-    trackCtaClick('hero_run_free_decision', 'hero');
-    // Hiring decisions run in the hiring model, which compares with and without the hire.
-    if (isHiringDecision(text)) {
-      trackCtaClick('hero_hiring_routed', 'hero');
-      navigate('/demo/hiring-decision?from=hero');
-      return;
-    }
-    // Price changes run in the price-change model (#106).
-    if (isPriceDecision(text)) {
-      trackCtaClick('hero_price_routed', 'hero');
-      navigate('/demo/price-change?from=hero');
-      return;
-    }
-    // ReportFirstHero (below) runs it; the progress shows here, under the button.
-    setRunStartedAt(Date.now());
-    submitHeroIdea(text);
+    trackCtaClick('hero_decision_routed', 'hero');
+    navigate(to);
   };
 
   const runIdea = (e: React.FormEvent) => {
     e.preventDefault();
-    if (running) return;
     // Read the box itself: text can be in it without React having seen a
     // change (autofill, restored form state), and that must still run.
     const text = ideaInput.current?.value ?? idea;
@@ -149,13 +116,10 @@ export function SdwHero({ onWatchFilm }: { onWatchFilm: () => void }) {
   };
 
   const runExample = (ex: string) => {
-    if (running) return;
     setIdea(ex);
     trackCtaClick('hero_example_decision', 'hero');
     startRun(ex);
   };
-
-  const step = narrationStep(elapsed);
 
   return (
     <section aria-labelledby="hero-heading" className="relative overflow-hidden">
@@ -184,63 +148,41 @@ export function SdwHero({ onWatchFilm }: { onWatchFilm: () => void }) {
                   value={idea}
                   onChange={(e) => { setIdea(e.target.value); if (hint) setHint(null); }}
                   maxLength={300}
-                  readOnly={running}
                   aria-invalid={hint ? true : undefined}
                   aria-describedby={hint ? 'sdw-hero-hint' : undefined}
-                  placeholder="e.g. Second coffee shop in Denver, CO, $80K build-out"
+                  placeholder="e.g. Hire a second technician at $5,500/month"
                   className="h-12 flex-1 rounded-md border bg-white px-4 text-[15px] outline-none focus-visible:ring-2"
                   style={{ borderColor: 'var(--sdw-line)', color: 'var(--sdw-ink)', ['--tw-ring-color' as string]: 'var(--sdw-blue)' }}
                 />
                 <button
                   type="submit"
-                  disabled={running}
-                  aria-busy={running || undefined}
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-md px-5 text-[15px] font-semibold text-white transition-opacity disabled:opacity-80"
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-md px-5 text-[15px] font-semibold text-white"
                   style={{ background: 'var(--sdw-blue)' }}
                 >
-                  {running ? (
-                    <><Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Running your numbers…</>
-                  ) : (
-                    <>Test it free <ArrowRight className="h-4 w-4" /></>
-                  )}
+                  Test it free <ArrowRight className="h-4 w-4" />
                 </button>
               </div>
-              {hint && !running && (
+              {hint && (
                 <p id="sdw-hero-hint" role="alert" className="mt-2 text-[13px] font-medium" style={{ color: 'var(--sdw-ink)' }}>
                   {hint}
                 </p>
               )}
-              {running ? (
-                <div className="mt-3" role="status" aria-live="polite" data-testid="hero-run-progress">
-                  <p className="flex items-center gap-2 text-[13px] font-medium" style={{ color: 'var(--sdw-ink)' }}>
-                    <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin" style={{ color: 'var(--sdw-blue)' }} aria-hidden />
-                    {NARRATION[step].label}
-                  </p>
-                  <div className="mt-2 h-1 w-full max-w-[640px] overflow-hidden rounded-full" style={{ background: 'var(--sdw-line)' }} aria-hidden="true">
-                    <div className="h-full transition-all duration-500 ease-out" style={{ width: `${((step + 1) / NARRATION.length) * 100}%`, background: 'var(--sdw-blue)' }} />
-                  </div>
-                  <p className="mt-1.5 font-mono text-[11px]" style={{ color: 'var(--sdw-muted)' }}>
-                    Step {step + 1} of {NARRATION.length} · {elapsed}s
-                  </p>
-                </div>
-              ) : (
-                <div className="mt-3 flex flex-wrap items-center gap-2" aria-label="Example decisions">
-                  <span className="text-[12px]" style={{ color: 'var(--sdw-muted)' }}>Try:</span>
-                  {EXAMPLE_DECISIONS.map((ex) => (
-                    <button
-                      key={ex}
-                      type="button"
-                      onClick={() => runExample(ex)}
-                      className="rounded-full border px-3 py-1 text-[12px] transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2"
-                      style={{ borderColor: 'var(--sdw-line)', color: 'var(--sdw-ink)', ['--tw-ring-color' as string]: 'var(--sdw-blue)' }}
-                    >
-                      {ex}
-                    </button>
-                  ))}
-                </div>
-              )}
+              <div className="mt-3 flex flex-wrap items-center gap-2" aria-label="Example decisions">
+                <span className="text-[12px]" style={{ color: 'var(--sdw-muted)' }}>Try:</span>
+                {EXAMPLE_DECISIONS.map((ex) => (
+                  <button
+                    key={ex}
+                    type="button"
+                    onClick={() => runExample(ex)}
+                    className="rounded-full border px-3 py-1 text-[12px] transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2"
+                    style={{ borderColor: 'var(--sdw-line)', color: 'var(--sdw-ink)', ['--tw-ring-color' as string]: 'var(--sdw-blue)' }}
+                  >
+                    {ex}
+                  </button>
+                ))}
+              </div>
               <p className="mt-2 text-[12px]" style={{ color: 'var(--sdw-muted)' }}>
-                No account or card needed for the first run · about a minute
+                No account or card needed · a hire, a price change or a second location
               </p>
             </form>
           </div>
@@ -264,14 +206,15 @@ export function SdwHero({ onWatchFilm }: { onWatchFilm: () => void }) {
           <div className="lg:pl-4">
             <CharReveal
               className="sdw-lead"
-              text={`Quantis stress-tests your idea against a ${BENCHMARK_COUNT_DISPLAY}-cell modeled benchmark grid informed by ${BENCHMARK_SOURCES_DISPLAY} — and returns a profitability verdict and reliability score with a saveable PDF.`}
+              text={`Quantis stress-tests your decision against a ${BENCHMARK_COUNT_DISPLAY}-cell modeled benchmark grid informed by ${BENCHMARK_SOURCES_DISPLAY}, and returns a profitability verdict and reliability score with a saveable PDF.`}
             />
 
             <InView delay={120} className="mt-8 flex flex-col sm:flex-row gap-3">
               <SplitButton variant="secondary" onClick={() => openFilm('hero_secondary')}>Watch the 25s film</SplitButton>
             </InView>
             <p className="mt-4 sdw-label text-[12px]" style={{ color: 'var(--sdw-muted)' }}>
-              See a fictional example report first? It's just below.
+              See a fictional example first?{' '}
+              <a href="/demo/sample-decision-memo" className="underline underline-offset-4">Read a sample Decision Memo</a>
             </p>
             <p className="mt-3 text-[14px]" style={{ color: 'var(--sdw-muted)' }}>
               Facing one big decision and want a person to check it?{' '}

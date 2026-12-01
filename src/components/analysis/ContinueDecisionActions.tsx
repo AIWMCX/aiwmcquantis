@@ -44,7 +44,7 @@ export function ContinueDecisionActions({ analysisId, onUpdateWithRealNumbers }:
 
   function startRelatedDecision() {
     recordFunnelEvent('next_action_selected', { analysis_id: analysisId, action: 'Start a related decision', context: 'continue_decision' });
-    navigate('/app/new-decision');
+    navigate('/app');
   }
 
   function updateWithRealNumbers() {

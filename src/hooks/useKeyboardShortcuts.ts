@@ -39,13 +39,6 @@ export function useKeyboardShortcuts({ enabled = true, onCommandK }: ShortcutCon
       return;
     }
 
-    // Alt+S → Reports (Docs Studio)
-    if (e.altKey && e.key === 's') {
-      e.preventDefault();
-      navigate('/docs');
-      return;
-    }
-
     // Escape → close modals (handled by Radix, but useful for custom overlays)
   }, [enabled, navigate, onCommandK]);
 

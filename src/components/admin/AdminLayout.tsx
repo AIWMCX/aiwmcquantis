@@ -2,9 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { NavLink, Outlet, Link, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard, TrendingUp, Mail, Search, Radio, Megaphone, Handshake, Inbox,
-  DollarSign, Cpu, ShieldCheck, Activity, Sigma, BarChart3, Database, Settings2,
+  DollarSign, Cpu, ShieldCheck, Sigma, BarChart3, Database, Settings2,
   MessageSquare, Ban, HeartPulse, Server, ScanSearch, Siren, ArrowLeft, Menu, X, FlaskConical, Users, Linkedin, FileArchive,
-  LineChart as LineChartIcon, Orbit,
+  LineChart as LineChartIcon, Orbit, FileText,
 } from 'lucide-react';
 import { BrandLogo } from '@/components/brand/BrandLogo';
 import { useAuth } from '@/hooks/useAuth';
@@ -32,12 +32,14 @@ export const ADMIN_NAV: Group[] = [
       { to: '/admin/growth', label: 'GA4 & Search', icon: LineChartIcon },
       { to: '/admin/email-funnel', label: 'Email funnel', icon: Mail },
       { to: '/admin/search-console', label: 'Search console', icon: Search },
-      { to: '/admin/content-studio', label: 'Content Studio', icon: Radio },
+      { to: '/admin/content-studio', label: 'Content Studio (frozen)', icon: Radio },
       { to: '/admin/autoposter', label: 'Autoposter', icon: Megaphone },
       { to: '/admin/linkedin-growth', label: 'LinkedIn Growth', icon: Linkedin },
       { to: '/admin/commercial', label: 'Commercial Ops', icon: Handshake, flag: 'commercial_workflow' },
       { to: '/admin/inbox', label: 'Business inbox', icon: Inbox },
       { to: '/admin/instagram-harvest', label: 'Instagram harvest', icon: FileArchive },
+      // Docs Studio: admin-only since 2026-11-30 (was the public /docs page).
+      { to: '/admin/docs-studio', label: 'Docs Studio', icon: FileText },
     ],
   },
   {
@@ -51,7 +53,6 @@ export const ADMIN_NAV: Group[] = [
     label: 'Product quality',
     items: [
       { to: '/admin/accuracy', label: 'Accuracy', icon: ShieldCheck },
-      { to: '/admin/qoc', label: 'QOC monitor', icon: Activity },
       { to: '/admin/formulas', label: 'Formulas', icon: Sigma },
       { to: '/admin/benchmarks', label: 'Benchmarks', icon: BarChart3 },
       { to: '/admin/data-sources', label: 'Data sources', icon: Database },
