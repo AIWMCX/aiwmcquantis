@@ -15,6 +15,7 @@ import { supabase } from '@/integrations/supabase/client';
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const sb = supabase as any;
 import { useAuth } from '@/hooks/useAuth';
+import { useAdmin } from '@/hooks/useAdmin';
 import { useEntitlements } from '@/hooks/useEntitlements';
 import {
   createScenarioSet,
@@ -107,6 +108,8 @@ interface AnalysisHistoryRow {
  */
 export default function ScenarioWorkspace() {
   const navigate = useNavigate();
+  // Docs Studio is admin-only since 2026-11-30, so only admins are taken there after a promote.
+  const { isAdmin } = useAdmin();
   const { user } = useAuth();
   const [searchParams] = useSearchParams();
   const analysisId = searchParams.get('analysisId');
@@ -380,7 +383,11 @@ export default function ScenarioWorkspace() {
       if (ref.analysisId !== analysisId) {
         throw new Error('Promoted scenario is not linked to the analysis currently open.');
       }
-      navigate(`/docs?analysis=${encodeURIComponent(ref.analysisId)}&scenarioRunId=${encodeURIComponent(ref.scenarioRunId)}`);
+      if (isAdmin) {
+        navigate(`/admin/docs-studio?analysis=${encodeURIComponent(ref.analysisId)}&scenarioRunId=${encodeURIComponent(ref.scenarioRunId)}`);
+      } else {
+        toast.success('Scenario promoted. It is saved with this decision.');
+      }
     } catch (e) {
       if (e instanceof ScenarioEntitlementError) {
         toast.error(e.message, { description: 'Upgrade to Plus or Pro to promote scenarios to documents.' });

@@ -680,9 +680,9 @@ export default function DocsStudio() {
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <div>
-            <Button variant="ghost" onClick={() => navigate('/app')} className="mb-4 -ml-2">
+            <Button variant="ghost" onClick={() => navigate('/admin')} className="mb-4 -ml-2">
               <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Dashboard
+              Back to admin
             </Button>
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
@@ -717,9 +717,9 @@ export default function DocsStudio() {
           </div>
         )}
 
-        {/* Tabs: Templates / My Documents / Invoices */}
+        {/* Tabs: Templates / My Documents (Invoices tab removed 2026-11-30) */}
         <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as 'templates' | 'documents')} className="mb-8">
-          <TabsList className="grid w-full max-w-lg grid-cols-3">
+          <TabsList className="grid w-full max-w-lg grid-cols-2">
             <TabsTrigger value="templates" className="gap-2">
               <Plus className="w-4 h-4" />
               Templates
@@ -732,10 +732,6 @@ export default function DocsStudio() {
               ) : isPlus ? (
                 <Badge variant="secondary" className="ml-1 text-[10px] px-1.5 py-0">{isPro ? 'Pro' : 'Plus'}</Badge>
               ) : null}
-            </TabsTrigger>
-            <TabsTrigger value="invoices" className="gap-2" onClick={() => navigate('/app/invoices')}>
-              <Receipt className="w-4 h-4" />
-              Invoices
             </TabsTrigger>
           </TabsList>
 

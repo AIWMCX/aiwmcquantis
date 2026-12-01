@@ -44,6 +44,7 @@ describe('static homepage hero', () => {
   it('home_view still fires from the eagerly loaded Landing page', () => {
     const landing = readFileSync('src/pages/Landing.tsx', 'utf8');
     expect(landing).toContain("recordFunnelEvent('home_view')");
-    expect(landing).toMatch(/const ReportFirstHero = lazy\(/);
+    // ReportFirstHero (the general idea form) was removed on 2026-11-30.
+    expect(landing).not.toMatch(/const ReportFirstHero = lazy\(/);
   });
 });

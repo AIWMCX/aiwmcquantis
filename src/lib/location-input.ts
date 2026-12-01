@@ -32,6 +32,15 @@ export function isHiringDecision(text: string): boolean {
   return /^\s*(should (i|we) )?(hire|hiring|add|bring on|onboard)\b[^.]{0,40}\b(employee|technician|tech|staff|person|people|hire|salesperson|sales rep|rep|assistant|manager|engineer|developer|worker|crew|groomer|stylist|barista|driver)s?\b/i.test(text);
 }
 
+/**
+ * Homepage hero routing: "second coffee shop in Denver", "open another location",
+ * "expand to Austin". Added 2026-11-30 when the general idea analysis left the
+ * homepage: the hero now routes only to the three decision models.
+ */
+export function isLocationDecision(text: string): boolean {
+  return /\b(second|another|new|2nd|third|3rd|additional)\s+(location|shop|store|site|branch|office|restaurant|clinic|studio|outlet|cafe|coffee shop|salon|gym|warehouse)s?\b|\bexpand(ing)?\s+(to|into)\b/i.test(text);
+}
+
 /** Homepage hero routing: "should I raise my prices", "increase our rates by 10%"… */
 export function isPriceDecision(text: string): boolean {
   return /^\s*(should (i|we) )?(raise|increase|lift|hike|cut|lower|drop|reduce|change)\b[^.]{0,40}\b(price|prices|pricing|rate|rates|fee|fees)\b/i.test(text);

@@ -162,23 +162,7 @@ export function UsageMeterCard() {
           limit={downloadsLimit}
           unitLabel=""
         />
-        {apiAccess ? (
-          <MeterRow
-            icon={<Key className="h-3.5 w-3.5" />}
-            label="API calls (lifetime)"
-            used={apiCalls}
-            limit={Number.POSITIVE_INFINITY}
-            unitLabel=""
-          />
-        ) : (
-          <div className="flex items-center justify-between rounded-md border border-dashed border-border px-2.5 py-2 text-xs text-muted-foreground">
-            <span className="flex items-center gap-1.5">
-              <Key className="h-3.5 w-3.5" />
-              API access
-            </span>
-            <Badge variant="secondary" className="text-[10px]">PRO only</Badge>
-          </div>
-        )}
+        {/* API usage row removed 2026-11-30: the public API was retired. */}
         {showUpgrade && (
           <Button asChild size="sm" className="w-full mt-1">
             <Link to="/pricing">

@@ -1274,40 +1274,18 @@ export function AccuracyTransparentResults({ result, analysisId, onReset }: Accu
               already exists and keeps its own gating). */}
           {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
           {currentStep === 6 && isReportLocked && <LockedAnalysisPaywall section="action-plan" />}
+          {/* Narrowed 2026-11-30: Docs Studio moved to admin, QuoteGen and
+              invoices removed (docs/ARCHIVE-2026-11-30-NARROW-CORE.md). The
+              report step now points to the person-checked review instead. */}
           {currentStep === 6 && !isReportLocked && (
-            <div className="grid sm:grid-cols-2 gap-4">
-              <button
-                type="button"
-                onClick={() => window.open('/docs', '_self')}
-                className="q-card p-5 text-left hover:bg-muted/40 transition-colors"
-              >
-                <h4 className="text-sm font-semibold text-foreground">Decision Report</h4>
-                <p className="text-xs text-muted-foreground mt-1">Generate the full formatted report for this decision — financial forecast, quarterly summary, or investor one-pager.</p>
-              </button>
-              <button
-                type="button"
-                onClick={() => window.open('/docs?view=templates', '_self')}
-                className="q-card p-5 text-left hover:bg-muted/40 transition-colors"
-              >
-                <h4 className="text-sm font-semibold text-foreground">Document Templates</h4>
-                <p className="text-xs text-muted-foreground mt-1">Business plan, pitch deck, NDA, partnership and founder agreement templates, pre-filled from this analysis.</p>
-              </button>
-              <button
-                type="button"
-                onClick={() => window.open('/quote', '_self')}
-                className="q-card p-5 text-left hover:bg-muted/40 transition-colors"
-              >
-                <h4 className="text-sm font-semibold text-foreground">Client Proposal</h4>
-                <p className="text-xs text-muted-foreground mt-1">Turn this decision into a client-facing quote or proposal.</p>
-              </button>
-              <button
-                type="button"
-                onClick={() => window.open('/app/invoices', '_self')}
-                className="q-card p-5 text-left hover:bg-muted/40 transition-colors"
-              >
-                <h4 className="text-sm font-semibold text-foreground">Invoice &amp; Capacity</h4>
-                <p className="text-xs text-muted-foreground mt-1">Check delivery capacity and generate an invoice tied to this engagement.</p>
-              </button>
+            <div className="q-card p-5">
+              <h4 className="text-sm font-semibold text-foreground">Want a person to check this decision?</h4>
+              <p className="text-xs text-muted-foreground mt-1">
+                The Founder Decision Review turns one live decision into a reviewed Decision Memo with base, downside and upside scenarios.
+              </p>
+              <a href="/decision-review" className="mt-3 inline-block text-sm font-semibold underline underline-offset-4">
+                See the Founder Decision Review
+              </a>
             </div>
           )}
         </div>

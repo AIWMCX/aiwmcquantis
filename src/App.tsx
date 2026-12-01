@@ -15,6 +15,8 @@ import { SpeedInsights } from "@vercel/speed-insights/react";
 import ErrorBoundary from "./components/ErrorBoundary";
 import LoadingFallback from "./components/layout/LoadingFallback";
 import { ProtectedRoute } from "./components/auth/ProtectedRoute";
+import { SignedInAppGate, LegacyDocsRedirect } from "./components/auth/NarrowCoreRedirects";
+import { REMOVED_ROUTES } from "./config/removed-routes";
 import { SkipToContent } from "./components/accessibility/SkipToContent";
 import { SEOPreviewPanel } from "./components/seo/SEOPreviewPanel";
 import { FounderPromoBanner } from "./components/promo/FounderPromoBanner";
@@ -41,6 +43,7 @@ const Terms = lazy(() => import("./pages/Terms"));
 const AiPolicy = lazy(() => import("./pages/AiPolicy"));
 const Dmca = lazy(() => import("./pages/Dmca"));
 const PlusSettings = lazy(() => import("./pages/PlusSettings"));
+// Docs Studio: admin-only since 2026-11-30 (route /admin/docs-studio).
 const DocsStudio = lazy(() => import("./pages/DocsStudio"));
 const Blog = lazy(() => import("./pages/Blog"));
 const BlogArticle = lazy(() => import("./pages/BlogArticle"));
@@ -57,9 +60,7 @@ const TrialPage = lazy(() => import("./pages/Trial"));
 const RiskGallery = lazy(() => import("./pages/RiskGallery"));
 const QuantisHealth = lazy(() => import("./pages/admin/QuantisHealth"));
 const EdgeHealth = lazy(() => import("./pages/admin/EdgeHealth"));
-const InvoiceManager = lazy(() => import("./pages/InvoiceManager"));
 const BrandProfileSettings = lazy(() => import("./pages/settings/BrandProfile"));
-const ApiKeysSettings = lazy(() => import("./pages/settings/ApiKeys"));
 const FormulasDashboard = lazy(() => import("./pages/admin/FormulasDashboard"));
 const AccuracyDashboard = lazy(() => import("./pages/admin/AccuracyDashboard"));
 const InvariantSweeps = lazy(() => import("./pages/admin/InvariantSweeps"));
@@ -69,8 +70,6 @@ const VsComparePage = lazy(() => import("./pages/vs/VsComparePage"));
 const DirectoryTracker = lazy(() => import("./pages/DirectoryTracker"));
 const Research = lazy(() => import("./pages/Research"));
 const PreMortem = lazy(() => import("./pages/PreMortem"));
-const FirstDecisionExperience = lazy(() => import("./pages/FirstDecisionExperience"));
-const NewDecision = lazy(() => import("./pages/NewDecision"));
 const ClientDetail = lazy(() => import("./pages/ClientDetail"));
 const ScenarioWorkspace = lazy(() => import("./pages/ScenarioWorkspace"));
 const Status = lazy(() => import("./pages/Status"));
@@ -110,15 +109,10 @@ const EmailFunnel = lazy(() => import("./pages/admin/EmailFunnel"));
 const AdminFunnel = lazy(() => import("./pages/admin/Funnel"));
 const AdminGrowth = lazy(() => import("./pages/admin/Growth"));
 const GrowthStudioOS = lazy(() => import("./pages/admin/GrowthStudioOS"));
-const QocMonitor = lazy(() => import("./pages/admin/QocMonitor"));
 const RvceTestPanel = lazy(() => import("./pages/dev/RvceTestPanel"));
 const EmailConfirmed = lazy(() => import("./pages/EmailConfirmed"));
 const EmailPreferences = lazy(() => import("./pages/EmailPreferences"));
 const Connect = lazy(() => import("./pages/Connect"));
-const QuoteIndex = lazy(() => import("./pages/quote/QuoteIndex"));
-const QuoteNew = lazy(() => import("./pages/quote/QuoteNew"));
-const QuoteEdit = lazy(() => import("./pages/quote/QuoteEdit"));
-const QuoteResult = lazy(() => import("./pages/quote/QuoteResult"));
 
 // Spec-requested "/scenario" compatibility alias -> "/app/scenarios",
 // preserving the query string (e.g. ?analysisId=...) — plain <Navigate
@@ -246,7 +240,9 @@ const App = () => {
                 <Route path="/r/:id" element={<PublicAnalysisResult />} />
                 
                 {/* Protected routes - require authentication */}
-                <Route path="/app" element={<RouteErrorBoundary routeName="app"><AppDashboard /></RouteErrorBoundary>} />
+                {/* Signed-out visitors no longer get the general "test any business idea"
+                    wizard (2026-11-30): SignedInAppGate sends them to /can-i-afford-to-hire. */}
+                <Route path="/app" element={<SignedInAppGate><RouteErrorBoundary routeName="app"><AppDashboard /></RouteErrorBoundary></SignedInAppGate>} />
                 <Route path="/app/diagnostics" element={<RouteErrorBoundary routeName="app-diagnostics"><AppDiagnostics /></RouteErrorBoundary>} />
                 <Route path="/app/stats" element={
                   <ProtectedRoute>
@@ -268,36 +264,11 @@ const App = () => {
                     <PlusSettings />
                   </ProtectedRoute>
                 } />
-                <Route path="/docs" element={
-                  <ProtectedRoute>
-                    <DocsStudio />
-                  </ProtectedRoute>
-                } />
-                <Route path="/app/invoices" element={
-                  <ProtectedRoute>
-                    <InvoiceManager />
-                  </ProtectedRoute>
-                } />
+                {/* Docs Studio moved to /admin/docs-studio (admin only) on 2026-11-30. */}
+                <Route path="/docs" element={<LegacyDocsRedirect />} />
                 <Route path="/app/pre-mortem" element={
                   <ProtectedRoute>
                     <PreMortem />
-                  </ProtectedRoute>
-                } />
-                {/* First Decision Experience, Wave 1: reachable directly for QA/founder
-                    review. Not yet wired into the post-login redirect -- that is a
-                    later wave, per the spec's own "no routing change" instruction. */}
-                <Route path="/app/start" element={
-                  <ProtectedRoute>
-                    <FirstDecisionExperience />
-                  </ProtectedRoute>
-                } />
-                {/* Activation-to-revenue Wave 4: intent-capture step, hands off into
-                    the existing /app analysis workflow via router state -- no second
-                    analysis engine. Behind VITE_FLAG_NEW_DECISION_V1 (page redirects
-                    to /app itself when off, so this route always exists safely). */}
-                <Route path="/app/new-decision" element={
-                  <ProtectedRoute>
-                    <NewDecision />
                   </ProtectedRoute>
                 } />
                 {/* Client workspace, Stage 5: lightweight client detail --
@@ -323,11 +294,6 @@ const App = () => {
                     <BrandProfileSettings />
                   </ProtectedRoute>
                 } />
-                <Route path="/settings/api-keys" element={
-                  <ProtectedRoute>
-                    <ApiKeysSettings />
-                  </ProtectedRoute>
-                } />
                 
                                 {/* Admin: one shell for every /admin page, never the customer app shell */}
                 <Route path="/admin" element={<ProtectedRoute requireAdmin><AdminLayout /></ProtectedRoute>}>
@@ -348,7 +314,10 @@ const App = () => {
                   <Route path="engine" element={<EngineInfo />} />
                   <Route path="search-console" element={<SearchConsole />} />
                   <Route path="autoposter" element={<Autoposter />} />
+                  {/* Content Studio: frozen 2026-11-30 (visible, generation off). */}
                   <Route path="content-studio" element={<ContentStudio />} />
+                  {/* Docs Studio: admin only since 2026-11-30 (was public /docs). */}
+                  <Route path="docs-studio" element={<DocsStudio />} />
                   <Route path="linkedin-growth" element={<LinkedInGrowth />} />
                   <Route path="commercial" element={<CommercialOps />} />
                   <Route path="instagram-harvest" element={<InstagramHarvest />} />
@@ -359,14 +328,17 @@ const App = () => {
                   <Route path="funnel" element={<AdminFunnel />} />
                   <Route path="growth" element={<AdminGrowth />} />
                   <Route path="growth-studio" element={<GrowthStudioOS />} />
-                  <Route path="qoc" element={<QocMonitor />} />
+                  {/* QOC monitor removed 2026-11-30. */}
+                  <Route path="qoc" element={<Navigate to="/admin" replace />} />
                 </Route>
                 <Route path="/directory-tracker" element={<DirectoryTracker />} />
 
-                <Route path="/quote" element={<ProtectedRoute><QuoteIndex /></ProtectedRoute>} />
-                <Route path="/quote/new" element={<ProtectedRoute><QuoteNew /></ProtectedRoute>} />
-                <Route path="/quote/:id" element={<ProtectedRoute><QuoteEdit /></ProtectedRoute>} />
-                <Route path="/quote/:id/result" element={<ProtectedRoute><QuoteResult /></ProtectedRoute>} />
+                {/* Removed 2026-11-30 (QuoteGen, invoices, public API, idea-test funnels):
+                    every old URL redirects to the closest kept page.
+                    List + reasons: src/config/removed-routes.ts. */}
+                {REMOVED_ROUTES.map((r) => (
+                  <Route key={r.path} path={r.path} element={<Navigate to={r.to} replace />} />
+                ))}
 
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                 <Route path="*" element={<NotFound />} />

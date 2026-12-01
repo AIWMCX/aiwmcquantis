@@ -91,9 +91,9 @@ export function FounderStory() {
 
             <Reveal delay={80}>
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-                <Link to="/app">
+                <Link to="/can-i-afford-to-hire">
                   <Button size="lg" className="gap-2 h-[52px] px-7 text-base font-semibold">
-                    Run your pre-mortem with me now
+                    Check your next hire with me now
                     <ArrowRight className="w-4 h-4" />
                   </Button>
                 </Link>

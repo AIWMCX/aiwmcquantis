@@ -1,6 +1,6 @@
 # AIWMC Quantis
 
-> Test a business decision before you fund it. Quantis turns a decision (a hire, a new location, a price change, a new business) into explicit assumptions and deterministic cash, break-even and payback math, with base, downside and upside scenarios. Built by AIWMC LLC.
+> Test a business decision before you fund it. Quantis turns a decision (a hire, a second location or a price change) into explicit assumptions and deterministic cash, break-even and payback math, with base, downside and upside scenarios. Built by AIWMC LLC.
 
 Financial figures are calculated by a deterministic engine before any AI writes narration. Each report includes a 1,000-iteration monthly profit range (P10/P50/P90) that varies the report's own revenue and costs; it is a range of modeled months, not a prediction. Benchmark defaults come from a 97,500-cell modeled coverage grid (modeled cells, not observed companies) and are labeled so users can replace them with their own numbers. Quantis does not guarantee outcomes.
 
@@ -21,7 +21,6 @@ Financial figures are calculated by a deterministic engine before any AI writes 
 - [Founder decision review demo](/demo/founder-decision-review): what has to be true for a decision to work.
 - [Sample decision memo](/demo/sample-decision-memo): what a finished Decision Memo looks like.
 - [Consultant pilot demo](/demo/consultant-founding-pilot): capacity and economics for a consultant's client case.
-- [Start a free Decision Run](/app)
 
 ## Pages
 

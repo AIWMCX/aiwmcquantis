@@ -140,7 +140,7 @@ export default function PlusSettings() {
           </div>
           <p className="text-muted-foreground mt-2">
             {isPro
-              ? 'Manage your Pro subscription, white-label branding, and team workspace.'
+              ? 'Manage your Pro subscription and white-label branding.'
               : 'Manage your Plus subscription and see your exclusive advantages'}
           </p>
         </div>
@@ -166,24 +166,6 @@ export default function PlusSettings() {
           </TabsContent>
         </Tabs>
 
-        {isPro && (
-          <Card className="mt-8">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Lock className="w-4 h-4" />
-                API Access
-              </CardTitle>
-              <CardDescription>
-                Generate, label and revoke API keys for programmatic Quantis analyses.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Button variant="outline" onClick={() => navigate('/settings/api-keys')} className="min-h-[48px]">
-                Manage API keys
-              </Button>
-            </CardContent>
-          </Card>
-        )}
       </div>
     </AppLayout>
   );

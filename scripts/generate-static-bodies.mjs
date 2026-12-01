@@ -296,7 +296,7 @@ function renderExampleBody(slug) {
       ${metrics}
       <h2>What Quantis does with this idea</h2>
       <p>The analysis pipeline separates repeatable financial formulas, modeled benchmark ranges, scenario simulation, and AI narration. External evidence checks run when suitable evidence is available; they do not make the result a forecast.</p>
-      <p>Free users receive ${TIER_FACTS.freeRuns} complete Decision Runs each month. Plus at $${TIER_FACTS.plusMonthly}/mo adds unlimited runs, additional saved scenarios, Document Studio, and custom-branded exports that retain Quantis attribution. Pro at $${TIER_FACTS.proMonthly}/mo adds a 5-year model, ${TIER_FACTS.proSeats} seats, API access, and fully white-label exports.</p>
+      <p>Free users receive ${TIER_FACTS.freeRuns} complete Decision Runs each month. Plus at $${TIER_FACTS.plusMonthly}/mo adds unlimited runs, additional saved scenarios, and custom-branded exports that retain Quantis attribution. Pro at $${TIER_FACTS.proMonthly}/mo adds a 5-year model and fully white-label exports.</p>
       <p><a href="/app">Run your own analysis</a> · <a href="/pricing">See pricing</a> · <a href="/examples">Browse other examples</a></p>
     </article>
   `;
@@ -376,8 +376,8 @@ function renderCoreBody(routePath) {
     <table>
       <tr><th>Plan</th><th>Price</th><th>Outcome and continuity</th></tr>
       <tr><td>Free</td><td>$0</td><td>${TIER_FACTS.freeRuns} complete Decision Runs each month, including the financial model, pre-mortem, and one saved scenario set per run</td></tr>
-      <tr><td>Plus</td><td>$${TIER_FACTS.plusMonthly}/mo or $${TIER_FACTS.plusAnnual}/yr</td><td>Unlimited runs, ${TIER_FACTS.plusScenarioSets} scenario sets per analysis, Document Studio, clean exports, and custom branding with Quantis attribution retained</td></tr>
-      <tr><td>Pro</td><td>$${TIER_FACTS.proMonthly}/mo or $${TIER_FACTS.proAnnual}/yr</td><td>Everything in Plus, 5-year model, ${TIER_FACTS.proSeats} seats, API access, and fully white-label exports</td></tr>
+      <tr><td>Plus</td><td>$${TIER_FACTS.plusMonthly}/mo or $${TIER_FACTS.plusAnnual}/yr</td><td>Unlimited runs, ${TIER_FACTS.plusScenarioSets} scenario sets per analysis, clean exports, and custom branding with Quantis attribution retained</td></tr>
+      <tr><td>Pro</td><td>$${TIER_FACTS.proMonthly}/mo or $${TIER_FACTS.proAnnual}/yr</td><td>Everything in Plus, 5-year model, and fully white-label exports</td></tr>
     </table>
     <p>Plus and Pro checkouts include a 14-day trial. Free requires no card. Paid subscribers can manage cancellation from the billing portal.</p>
   `;
@@ -476,15 +476,16 @@ function renderHomeHero() {
     + `<div>`
     + `<h1 id="q-static-hero-heading" class="sdw-display" style="font-size: clamp(2.75rem, 6.4vw, 6.25rem); font-weight: 450;">${escapeHtml(HOME_HERO_H1)}</h1>`
     // Looks like the live box. Until the app has loaded it is read-only and the
-    // button is a plain link to /app, so nothing typed or clicked is lost.
-    + `<form class="mt-8 max-w-[640px]" aria-label="Test a business decision" action="/app" method="get">`
+    // button is a plain link to the hire calculator (the general idea wizard at
+    // /app is not public since 2026-11-30).
+    + `<form class="mt-8 max-w-[640px]" aria-label="Test a business decision" action="/can-i-afford-to-hire" method="get">`
     + `<label for="q-static-hero-idea" class="sdw-label text-[12px]" style="color: var(--sdw-muted);">What are you deciding?</label>`
     + `<div class="mt-2 flex flex-col gap-2 sm:flex-row">`
-    + `<input id="q-static-hero-idea" readonly placeholder="e.g. Second coffee shop in Denver, CO, $80K build-out" class="h-12 flex-1 rounded-md border bg-white px-4 text-[15px] outline-none" style="border-color: var(--sdw-line); color: var(--sdw-ink);">`
-    + `<a href="/app" class="inline-flex h-12 items-center justify-center gap-2 rounded-md px-5 text-[15px] font-semibold text-white" style="background: var(--sdw-blue); text-decoration: none;">Test it free ${ICON_ARROW}</a>`
+    + `<input id="q-static-hero-idea" readonly placeholder="e.g. Hire a second technician at $5,500/month" class="h-12 flex-1 rounded-md border bg-white px-4 text-[15px] outline-none" style="border-color: var(--sdw-line); color: var(--sdw-ink);">`
+    + `<a href="/can-i-afford-to-hire" class="inline-flex h-12 items-center justify-center gap-2 rounded-md px-5 text-[15px] font-semibold text-white" style="background: var(--sdw-blue); text-decoration: none;">Test it free ${ICON_ARROW}</a>`
     + `</div>`
     + `<div class="mt-3 flex flex-wrap items-center gap-2"><span class="text-[12px]" style="color: var(--sdw-muted);">Try:</span>${chips}</div>`
-    + `<p class="mt-2 text-[12px]" style="color: var(--sdw-muted);">No account or card needed for the first run · about a minute</p>`
+    + `<p class="mt-2 text-[12px]" style="color: var(--sdw-muted);">No account or card needed · a hire, a price change or a second location</p>`
     + `</form>`
     + `</div>`
     + `<div class="w-full max-w-[420px] lg:max-w-none lg:pt-3">`

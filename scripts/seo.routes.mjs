@@ -17,8 +17,8 @@ export const PUBLIC_ROUTES = [
   // ---- Core pages (17) ------------------------------------------------------
   { path: "/",                title: "AIWMC Quantis", isHome: true,
     must: ["$17", "Plus", "$49", "Pro"] },
-  { path: "/app",             title: "Quantis",
-    must: ["analysis"] },
+  // /app removed 2026-11-30: the general idea wizard is not public any more
+  // (signed-out visitors are redirected to /can-i-afford-to-hire).
   { path: "/how-it-works",    title: "Quantis" },
   { path: "/use-cases",       title: "Use Cases" },
   { path: "/consultants",     title: "Consultants",

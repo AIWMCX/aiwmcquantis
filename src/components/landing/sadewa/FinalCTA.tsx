@@ -11,10 +11,10 @@ export function FinalCTA() {
             Ready to test the decision before you fund it?
           </h2>
           <p className="mt-6 sdw-lead max-w-[520px]" style={{ color: 'var(--sdw-ink-2)' }}>
-            Your first Decision Run is free. No credit card, no spreadsheet — just the assumptions that decide whether the money comes back.
+            Start with the hire calculator: free, no account, no spreadsheet. Just the assumptions that decide whether the money comes back.
           </p>
           <div className="mt-9 flex flex-col sm:flex-row gap-3">
-            <SplitButton variant="accent" to="/app" onClick={() => trackCtaClick('final_cta_run_free', 'final_cta')}>Run a free decision</SplitButton>
+            <SplitButton variant="accent" to="/can-i-afford-to-hire" onClick={() => trackCtaClick('final_cta_run_free', 'final_cta')}>Check a hire free</SplitButton>
             <SplitButton variant="ghost-dark" to="/pricing" onClick={() => trackCtaClick('final_cta_pricing', 'final_cta')}>See pricing</SplitButton>
           </div>
         </InView>

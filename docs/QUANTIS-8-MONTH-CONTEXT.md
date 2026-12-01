@@ -72,6 +72,8 @@ QOC; Docs Studio, QuoteGen and the invoice manager; Teams, the public API, the c
 
 **Keep:** the engine, the demos, the Decision Review and Consultant Pilot pages, checkout, `/admin/growth`, `/admin/linkedin-growth`.
 
+**2026-11-30 (founder decision): removed, not just frozen.** QOC, QuoteGen, invoices, Teams, the public API (410 Gone) and the public "test any business idea" flow left the product; Docs Studio moved to admin only; Content Studio stays in admin, frozen. Instagram Harvest stays as is. Log, save point and restore commands: `docs/ARCHIVE-2026-11-30-NARROW-CORE.md` (tag `archive/pre-narrow-2026-11-30`).
+
 Prices are fixed: Free; Plus $17/mo or $168/yr; Pro $49/mo or $492/yr; Founder Decision Review $349; Consultant Founding Pilot $499. No new SKU.
 
 ## 6. The test and its stop rule (from the validation review)

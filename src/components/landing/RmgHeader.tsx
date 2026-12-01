@@ -82,7 +82,7 @@ export function RmgHeader() {
                 <Link to="/auth" className="hidden sm:inline sdw-label text-[13px] hover:text-[var(--sdw-blue-hi)] transition-colors">
                   Sign in
                 </Link>
-                <Link to="/app" className="sdw-navbtn">
+                <Link to="/can-i-afford-to-hire" className="sdw-navbtn">
                   Start free <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
               </>

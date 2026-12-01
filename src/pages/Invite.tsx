@@ -237,7 +237,7 @@ export default function Invite() {
         <div className="flex flex-col sm:flex-row gap-2 justify-center">
           {msg.ok ? (
             <>
-              <Button onClick={() => navigate('/app/new-decision')} className="gap-2">
+              <Button onClick={() => navigate('/app')} className="gap-2">
                 Run your first decision <ArrowRight className="w-4 h-4" />
               </Button>
               <Button variant="outline" onClick={() => navigate('/app')}>Go to dashboard</Button>

@@ -57,11 +57,10 @@ const FREE_FEATURES = [
     subtext: 'Separate from your monthly analysis limit, watermarked with "Powered by Quantis"',
   },
   {
-    text: 'Invoice & Capacity Check 🔒',
+    text: 'Capacity Check 🔒',
     highlight: false,
     subtext: 'Plus only — should you take this client?',
   },
-  { text: 'Document Studio starter access', highlight: false, subtext: '3 templates and 1 document download per day' },
   { text: 'Email support — best effort', highlight: false },
 ];
 
@@ -74,17 +73,12 @@ const PLUS_FEATURES = [
   {
     text: 'More scenario sets and comparison workflows',
     highlight: true,
-    subtext: 'Save, promote, and reuse scenarios across professional documents',
+    subtext: 'Save, promote, and reuse scenarios',
   },
   {
-    text: 'Invoice & Capacity Check ✓',
+    text: 'Capacity Check ✓',
     highlight: true,
     subtext: 'Decide whether to accept new clients without breaking cash flow',
-  },
-  {
-    text: 'Document Studio ✓',
-    highlight: false,
-    subtext: `${DOC_TEMPLATE_COUNT} branded templates auto-populated from your analysis`,
   },
   {
     text: 'TAM / SAM / SOM Calculator ✓',
@@ -119,8 +113,6 @@ const PRO_FEATURES = [
     subtext: 'Week-by-week launch plan with milestones',
   },
   { text: 'White-Label PDF', highlight: false, subtext: 'Remove Quantis branding entirely' },
-  { text: 'Team Access — 3 seats', highlight: false },
-  { text: 'API Access', highlight: false, subtext: 'Embed Quantis analyses in your own tools' },
   { text: 'Priority support — 24h response', highlight: false },
 ];
 
@@ -334,30 +326,12 @@ function FeatureComparisonTable() {
     { name: 'Monte Carlo simulation', free: `${MONTE_CARLO_ITERATIONS_DISPLAY}-iteration`, plus: `${MONTE_CARLO_ITERATIONS_DISPLAY}-iteration`, pro: `${MONTE_CARLO_ITERATIONS_DISPLAY}-iteration` },
     { name: 'Failure Pre-Mortem', free: 'yes', plus: 'yes', pro: 'yes' },
     { name: 'Saved scenario sets / analysis', free: '1', plus: '10', pro: '30' },
-    { name: 'Document Studio', free: '3 starter templates', plus: `${DOC_TEMPLATE_COUNT} templates`, pro: `${DOC_TEMPLATE_COUNT} templates` },
-    { name: 'Invoice & Capacity Check', free: 'no', plus: 'yes', pro: 'yes' },
+    { name: 'Capacity Check', free: 'no', plus: 'yes', pro: 'yes' },
     { name: 'RVCE external validation', free: 'yes', plus: 'yes', pro: 'yes' },
     { name: 'TAM / SAM / SOM + pitch deck data', free: 'no', plus: 'TAM/SAM/SOM only', pro: '+ pitch deck data' },
     { name: 'Strategic roadmap', free: 'no', plus: 'no', pro: 'yes' },
     { name: 'White-label PDF export', free: 'no', plus: 'no', pro: 'yes' },
-    { name: 'API access', free: 'no', plus: 'no', pro: 'yes' },
-    {
-      name: 'Team seats',
-      // Sourced from TIERS.*.limits.teamSeats (config/tiers.ts). Corrected
-      // 2026-09-27 audit: Plus was 1 here (and in entitlements.ts), which
-      // this comment previously (incorrectly) called the real server-
-      // enforced value -- it was not. The actual gate (team-invite/index.ts
-      // + the enforce_team_seat_cap DB trigger) hard-requires the team
-      // owner to hold a PRO subscription unconditionally; there is no path
-      // for a Plus owner to create a team or invite anyone. That is exactly
-      // what tier-spec.ts's FEATURE_MANIFEST already had (FREE=0, PLUS=0,
-      // PRO=3) -- this file's old comment wrongly called tier-spec.ts stale
-      // when tiers.ts/entitlements.ts were the ones out of sync with the
-      // real enforcement. Now Free=0, Plus=0, Pro=3 everywhere.
-      free: String(TIERS.free.limits.teamSeats),
-      plus: String(TIERS.plus.limits.teamSeats),
-      pro: String(TIERS.pro.limits.teamSeats),
-    },
+    // API access and Team seats rows removed 2026-11-30 (features removed from the product).
     { name: 'Support', free: 'Email', plus: 'Priority', pro: 'Priority' },
   ];
 

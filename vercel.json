@@ -59,6 +59,7 @@
         { "key": "X-Robots-Tag", "value": "noindex" }
       ]
     },
+    { "source": "/app", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
     { "source": "/app/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
     { "source": "/scenario", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
     { "source": "/engagement-intake", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },

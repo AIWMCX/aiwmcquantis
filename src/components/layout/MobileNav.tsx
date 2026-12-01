@@ -82,7 +82,6 @@ export function MobileNav({ children }: MobileNavProps) {
     { path: '/app', label: 'Home', icon: LayoutDashboard, show: isAuthenticated },
     { path: '/app?tab=history', label: 'Decisions', icon: Brain, show: isAuthenticated },
     { path: '/admin/benchmarks', label: 'Benchmarks', icon: Shield, show: isAuthenticated && isAdmin },
-    { path: '/docs', label: 'Reports', icon: FileText, show: isAuthenticated },
     { path: '/plus-settings', label: 'Plus Settings', icon: Settings, show: isAuthenticated },
     { path: '/admin', label: 'Admin Panel', icon: Shield, show: isAuthenticated && isAdmin },
   ];

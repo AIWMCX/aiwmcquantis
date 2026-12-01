@@ -8,7 +8,6 @@ const read = (p: string) => readFileSync(p, 'utf8');
 // - a second model reviews a run only when rule-based red flags trigger (hybrid-validator.ts);
 // - /examples are hand-written illustrative reports, not real analyses.
 const FILES = [
-  'src/components/landing/ReportFirstHero.tsx',
   'src/components/landing/HeroSingleInput.tsx',
   'src/data/sampleReport.ts',
   'src/components/layout/ExploreMoreGrid.tsx',

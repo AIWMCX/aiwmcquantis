@@ -96,8 +96,7 @@ const REPORT_SECTIONS = [
 ];
 
 const TOOLS = [
-  { icon: FileText, title: 'Document Studio', desc: 'Create invoices, quarterly summaries, and NDAs free; Plus adds the full professional template library, saved documents, and unlimited exports.', tier: 'Free starter access / Plus full workflow' },
-  { icon: Zap, title: 'Invoice & Capacity Check', desc: '"Should I accept this client?" Analyzes cash-flow impact, team utilization, engagement economics, and late-payment risk. Returns ACCEPT, ACCEPT_WITH_CONDITIONS, or DECLINE with specific conditions.', tier: 'Plus / Pro' },
+  { icon: Zap, title: 'Capacity Check', desc: '"Should I accept this client?" Analyzes cash-flow impact, team utilization, engagement economics, and late-payment risk. Returns ACCEPT, ACCEPT_WITH_CONDITIONS, or DECLINE with specific conditions.', tier: 'Plus / Pro' },
   { icon: TrendingUp, title: 'TAM / SAM / SOM Calculator', desc: 'Total, Serviceable, and Obtainable market sizing with cited research sources. Investor-ready market analysis with data provenance.', tier: 'Plus (TAM/SAM/SOM) / Pro (+ pitch deck data)' },
   { icon: Target, title: '5-Year Financial Model & Roadmap', desc: '60-month projection horizon with variance bands. Strategic roadmap with week-by-week milestones, critical-path dependencies, and launch sequence.', tier: 'Pro' },
 ];
@@ -126,8 +125,8 @@ const FAQ_ITEMS = [
   { q: 'What is RVCE?', a: 'RVCE (Reality Validation & Calibration Engine) is Layer 8. After the financial engine calculates your numbers, RVCE searches the web — industry reports, competitor data, market research — and cross-references each of your 12 core metrics. Each metric gets a validation status: OK (within range), WARN (outside typical range), or OUTLIER (significantly different from market data).' },
   { q: 'What does Monte Carlo simulation do?', a: `Instead of giving you one revenue estimate, the Monte Carlo engine runs ${MONTE_CARLO_ITERATIONS_DISPLAY} simulations with different assumptions. The result: P10 (worst reasonable case), P50 (median), P90 (best reasonable case), success probability, and a histogram of all possible outcomes. This shows you the full range of what could happen — not just the best guess.` },
   { q: 'What is the Pre-Mortem Stress Test?', a: 'The Pre-Mortem identifies how your business could fail before you launch. It models specific scenarios: churn shock (sudden customer loss), cost spikes (materials/rent increases), capacity overload, and cash-flow crunches. Each scenario shows the dollar impact and whether your model survives it.' },
-  { q: 'How does the Invoice & Capacity Check work?', a: '"Should I accept this new client?" You enter your current revenue, costs, team capacity, and the proposed client\'s terms. Quantis models the cash-flow bridge, capacity utilization, late-payment risk, and engagement economics. Result: ACCEPT, ACCEPT_WITH_CONDITIONS (e.g., require upfront payment), or DECLINE — with specific reasoning.' },
-  { q: 'What is the difference between Free, Plus, and Pro?', a: `Free gives you ${FREE_ANALYSES_PER_MONTH} complete Decision Runs each month. Each includes the full 36-month analysis, Monte Carlo model, action plan, failure pre-mortem, and one saved scenario set. Plus ($${TIERS.plus.priceMonthly}/mo) removes the run limit and expands scenario, document, export, and Invoice & Capacity workflows. Pro ($${TIERS.pro.priceMonthly}/mo) adds 60-month projections, pitch-deck data, strategic roadmap, white-label PDF, API access, and team seats. All paid plans include a 14-day free trial.` },
+  { q: 'How does the Capacity Check work?', a: '"Should I accept this new client?" You enter your current revenue, costs, team capacity, and the proposed client\'s terms. Quantis models the cash-flow bridge, capacity utilization, late-payment risk, and engagement economics. Result: ACCEPT, ACCEPT_WITH_CONDITIONS (e.g., require upfront payment), or DECLINE, with specific reasoning.' },
+  { q: 'What is the difference between Free, Plus, and Pro?', a: `Free gives you ${FREE_ANALYSES_PER_MONTH} complete Decision Runs each month. Each includes the full 36-month analysis, Monte Carlo model, action plan, failure pre-mortem, and one saved scenario set. Plus ($${TIERS.plus.priceMonthly}/mo) removes the run limit and expands scenario, export, and Capacity Check workflows. Pro ($${TIERS.pro.priceMonthly}/mo) adds 60-month projections, pitch-deck data, strategic roadmap, and white-label PDF. All paid plans include a 14-day free trial.` },
   { q: 'How is arithmetic precision handled?', a: 'All financial calculations use Decimal.js (arbitrary-precision arithmetic). This eliminates the floating-point errors that plague spreadsheet models — every dollar and cent is exact. The same math library runs on both client and server for full parity.' },
 ];
 
@@ -350,8 +349,7 @@ export default function HowItWorks() {
               <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: '#4ade80' }} /> Unlimited analyses</li>
               <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: '#4ade80' }} /> More scenario sets and comparisons</li>
               <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: '#4ade80' }} /> Professional PDF and DOCX exports</li>
-              <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: '#4ade80' }} /> Document Studio ({DOC_TEMPLATE_COUNT} templates)</li>
-              <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: '#4ade80' }} /> Invoice & Capacity Check</li>
+              <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: '#4ade80' }} /> Capacity Check</li>
               <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: '#4ade80' }} /> RVCE external validation</li>
               <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: '#4ade80' }} /> Action plan + TAM/SAM/SOM</li>
             </ul>
@@ -368,8 +366,6 @@ export default function HowItWorks() {
               <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: '#4ade80' }} /> Pitch deck data package</li>
               <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: '#4ade80' }} /> Strategic roadmap</li>
               <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: '#4ade80' }} /> White-label PDF export</li>
-              <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: '#4ade80' }} /> API access</li>
-              <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: '#4ade80' }} /> 3 team seats</li>
             </ul>
           </GlassCard>
         </div>
