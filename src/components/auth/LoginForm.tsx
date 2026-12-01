@@ -13,6 +13,7 @@ import { trackLogin, trackEvent } from '@/lib/analytics';
 import { GoogleLoginButton, GOOGLE_OAUTH_ENABLED } from './GoogleLoginButton';
 import { cn } from '@/lib/utils';
 import { getSavedLead, clearLeadData, isLeadConversion, initLeadFromUrl } from '@/lib/leadMemory';
+import { safeReturnPath } from '@/lib/safe-return-path';
 
 // Login form validation schema
 const loginFormSchema = z.object({
@@ -114,7 +115,8 @@ export function LoginForm({ onSuccess, onForgotPassword, returnUrl, className }:
         onSuccess();
       } else {
         // Navigate to return URL or app
-        const destination = returnUrl ? decodeURIComponent(returnUrl) : '/app';
+        // Red team 2026-12-01 F3: only same-site paths, never "//host" or "/\host".
+        const destination = safeReturnPath(returnUrl, '/app');
         navigate(destination);
       }
     } catch (err: unknown) {
